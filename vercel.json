@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/device-risk-roadmap.html" }
+  ]
+}
