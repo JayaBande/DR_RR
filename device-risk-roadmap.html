@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device Risk Capability Reality & Roadmap Lab</title>
+<style>
+:root{--navy:#092b49;--blue:#0066a4;--cyan:#00a6c7;--pale:#eaf4fa;--ink:#19344b;--muted:#64798b;--line:#dce6ed;--bg:#f4f7fa;--white:#fff;--red:#c83d4b;--amber:#b87512;--green:#18865a;--shadow:0 8px 24px #143b5510}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:260px;background:linear-gradient(180deg,#082b49,#06446b);color:white;padding:22px 14px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 24px;border-bottom:1px solid #ffffff24}
+.brandmark{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:18px}
+.brand b{font-size:15px;letter-spacing:.2px}.brand small{display:block;color:#c5deec;font-size:10px;letter-spacing:1.4px;text-transform:uppercase}
+.navlabel{font-size:10px;letter-spacing:1.4px;color:#a9c7d9;margin:22px 10px 8px;text-transform:uppercase}
+.nav button{width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#dcebf4;text-align:left;margin:2px 0;font-weight:550}
+.nav button:hover,.nav button.active{background:#ffffff1b;color:white}.nav .ico{width:20px;text-align:center;font-size:16px}
+.sidefoot{margin-top:auto;padding:14px 10px;color:#b8d0df;font-size:11px;border-top:1px solid #ffffff24}
+.main{min-width:0;flex:1}
+.topbar{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}
+.crumb{font-weight:650}.topright{display:flex;gap:10px;align-items:center}
+.pill{font-size:11px;padding:5px 9px;border-radius:20px;background:#fff4df;color:#80510c;border:1px solid #f1d9a9;font-weight:700}
+.avatar{width:31px;height:31px;border-radius:50%;background:#dceef7;color:var(--navy);display:grid;place-items:center;font-weight:800}
+.content{max-width:1500px;margin:auto;padding:28px 30px 50px}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.eyebrow{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.pagehead h1{font-size:26px;line-height:1.2;margin:5px 0;color:var(--navy);letter-spacing:-.5px}
+.sub{color:var(--muted);max-width:820px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:8px;font-weight:650}
+.btn:hover{border-color:#7baac6;background:#f8fcff}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn.primary:hover{background:#005586}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin:0 0 12px;font-size:14px;color:var(--navy)}
+.kpi{padding:17px 18px}.kpi .label{color:var(--muted);font-size:12px}.kpi .value{font-size:28px;font-weight:780;letter-spacing:-.8px;color:var(--navy);margin:6px 0 2px}
+.delta{font-size:11px;color:var(--green)}.muted{color:var(--muted)}.small{font-size:11px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.2px;background:#edf2f6;color:#536a7b}
+.tag.high{background:#fdebed;color:#a52c3a}.tag.medium{background:#fff3df;color:#8a5a0a}.tag.low{background:#e7f6ef;color:#18734f}.tag.info{background:#e7f3fb;color:#075c8c}
+.tag.avail{background:#e7f6ef;color:#18734f}.tag.partial{background:#fff3df;color:#8a5a0a}.tag.new{background:#e7f3fb;color:#075c8c}.tag.absent{background:#fdebed;color:#a52c3a}
+.sectiontitle{font-size:16px;font-weight:750;color:var(--navy);margin:24px 0 12px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:#667c8d;font-weight:750;background:#f7fafc;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid #edf1f4;white-space:nowrap}tr:last-child td{border-bottom:0}
+tr.clickable{cursor:pointer}tr.clickable:hover{background:#f5faff}
+.bar{height:8px;background:#edf2f5;border-radius:10px;overflow:hidden}.bar span{height:100%;display:block;border-radius:10px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.notice{background:#fff9e9;border:1px solid #f0dfb4;border-radius:9px;padding:10px 12px;color:#76551d;font-size:11px}
+.bluebox{background:#eef7fc;border:1px solid #d6eaf5;border-radius:10px;padding:13px}
+.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:11px;color:var(--muted);font-weight:700}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:white;color:var(--ink)}
+.field textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hidden{display:none!important}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.toast{position:fixed;bottom:20px;right:20px;background:#102f47;color:white;padding:12px 16px;border-radius:9px;box-shadow:var(--shadow);z-index:20;font-size:12px}
+.footer-note{font-size:10px;color:#788c9b;margin-top:18px}
+@media(max-width:1000px){.sidebar{width:215px}.g4{grid-template-columns:repeat(2,1fr)}.content{padding:22px 18px}.topbar{padding:0 18px}}
+@media(max-width:720px){.shell{display:block}.sidebar{width:100%;padding:12px;position:relative}.brand{padding:0 5px 12px}.nav{display:flex;overflow:auto;gap:5px;padding-top:9px}.navlabel,.sidefoot{display:none}.nav button{width:auto;white-space:nowrap;padding:9px}.nav .ico{display:none}.topbar{height:54px;position:relative}.content{padding:18px 12px}.pagehead{display:block}.actions{margin-top:12px}.g4,.g3,.g2{grid-template-columns:1fr 1fr}.card{padding:14px}.pagehead h1{font-size:22px}}
+@media(max-width:440px){.g4,.g3,.g2{grid-template-columns:1fr}.topright .pill{display:none}}
+</style></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">R</div><div><b>REALITY & ROADMAP</b><small>Device Risk concept</small></div></div>
+ <div class="navlabel">Workspace</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="summary"><span class="ico">▦</span>Capability summary</button>
+  <button data-page="matrix"><span class="ico">▥</span>Availability matrix</button>
+  <button data-page="gaps"><span class="ico">⌕</span>Gap deep dive</button>
+  <button data-page="introduce"><span class="ico">＋</span>What we introduce</button>
+  <button data-page="evidence"><span class="ico">◎</span>Evidence & confidence</button>
+  <button data-page="plan"><span class="ico">⚑</span>Introduction plan</button>
+ </nav>
+ <div class="sidefoot">Concept prototype · Synthetic data only<br>Status labels are illustrative, not an official TransUnion statement</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb" id="crumb">Capability summary</div><div class="topright"><span class="pill">DEMO · SYNTHETIC · NOT OFFICIAL</span><div class="avatar">RR</div></div></header>
+ <div class="content" id="app"></div>
+</main></div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const $=s=>document.querySelector(s);
+let currentPage="summary", activeCapability="c1";
+function toast(s){let t=$("#toast");t.textContent=s;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2200)}
+function statusTag(s){let map={"Available":"avail","Partially available":"partial","Not publicly documented":"partial","Proposed new":"new","Absent":"absent"};return `<span class="tag ${map[s]||"info"}">${s}</span>`}
+function pageHead(kicker,title,desc,buttons=""){return `<div class="pagehead"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><div class="sub">${desc}</div></div><div class="actions">${buttons}</div></div>`}
+function card(title,body,extra=""){return `<section class="card ${extra}"><h3>${title}</h3>${body}</section>`}
+function kpi(label,value,delta,cls=""){return `<div class="card kpi"><div class="label">${label}</div><div class="value ${cls}">${value}</div><div class="delta">${delta}</div></div>`}
+function note(){return `<div class="notice">Concept demonstration using entirely synthetic data. Availability labels reflect public-information assessment only and do not represent an official TransUnion capability statement. Scores, metrics and decisions are illustrative.</div>`}
+
+const capabilities=[
+{id:"c1",name:"Device reputation & recognition",status:"Available",claim:"Core device fingerprinting, recognition and risk scoring already exist in Device Risk / TruValidate.",evidence:"TransUnion publicly describes device recognition and ML risk scoring; iOS and Android SDKs are on GitHub.",gap:"SDKs are public, but the help center needs sign-in and no self-serve trial or pricing was found.",introduce:"Public developer portal + sandbox + transparent tiered pricing.",competitor:"SEON, Fingerprint offer public docs, self-serve trials and published starting prices.",impact:"High",effort:"Low",confidence:"High"},
+{id:"c2",name:"Visual relationship / device graph",status:"Partially available",claim:"Device-to-account linkages already exist. An interactive, time-bounded graph was not found in public materials.",evidence:"TransUnion lists device-to-account linkages; iovation material shows device associations and history.",gap:"Possible gap: visual link exploration with time and confidence.",introduce:"Visual graph on top of existing linkages, with time filters and evidence source.",competitor:"ThreatMetrix and graph-based vendors emphasize network linkage; pure device vendors vary.",impact:"High",effort:"High",confidence:"Medium"},
+{id:"c3",name:"Modern bot & AI-agent intelligence",status:"Partially available",claim:"Bot/automated-attack detection is referenced, but modern AI-agent classification and declared-agent authorization are not publicly documented.",evidence:"Official pages mention bots, automated attacks and non-human behavior; no public detail on agent identity or delegation.",gap:"No documented way to tell an authorized AI agent from malicious automation.",introduce:"Agent trust layer: declared identity, delegation validation, scope enforcement, revocation.",competitor:"LexisNexis Know Your Agent classifies human, bot or AI agent; Fingerprint names specific AI agents.",impact:"High",effort:"High",confidence:"Medium"},
+{id:"c4",name:"Continuous session risk monitoring",status:"Not publicly documented",claim:"Risk is primarily assessed at points in time; continuous in-session risk progression is not clearly documented as a product experience.",evidence:"Public materials focus on device assessment; session-level risk evolution is not publicly described.",gap:"Customers cannot watch risk change as a session unfolds or tie actions to event sensitivity.",introduce:"Session risk timeline with event-level score updates and action-specific recommendations.",competitor:"Several behavioral/session vendors offer continuous monitoring; device-centric vendors vary.",impact:"Medium",effort:"Medium",confidence:"Medium"},
+{id:"c5",name:"Explainable risk scoring",status:"Partially available",claim:"Risk results, business rules and evidence types exist; factor-level contribution is not publicly detailed.",evidence:"iovation materials describe rule results and 40+ evidence types (older source).",gap:"Customers and analysts lack transparent factor contributions and clear correlation-vs-causation framing.",introduce:"Explainability panel: factor contributions, evidence window, model/policy version, confidence.",competitor:"SEON and others emphasize transparent rules and explainable decisions.",impact:"Medium",effort:"Low",confidence:"Medium"},
+{id:"c6",name:"Investigation & case workflow",status:"Partially available",claim:"The iovation Intelligence Center already supports transaction review and rules; full case management is not publicly described.",evidence:"Partner documentation and customer material describe investigators using the Intelligence Center.",gap:"Case notes, disposition tracking and audit export are not publicly described.",introduce:"Extend the Intelligence Center with case status, notes, audit trail and export.",competitor:"Some fraud platforms bundle case management; device-only products often do not.",impact:"Medium",effort:"Medium",confidence:"Medium"},
+{id:"c7",name:"Developer experience & transparent pricing",status:"Not publicly documented",claim:"SDK/API details and pricing are not publicly documented; evaluation is sales-led.",evidence:"Third-party comparisons note TransUnion public pages provide the least detail for judging capabilities among peers; pricing not disclosed.",gap:"High pre-sales friction; technical buyers cannot self-validate.",introduce:"Public docs, sandbox, SDKs for Web/iOS/Android/React Native, transparent tiered packages.",competitor:"SEON publishes starting prices; Fingerprint publishes starting prices and self-serve trials.",impact:"High",effort:"Low",confidence:"Medium"},
+{id:"c8",name:"Behavioral analytics (NeuroID)",status:"Available",claim:"Device Risk with Behavioral Analytics, powered by NeuroID, is already offered.",evidence:"TransUnion newsroom launch announcement for TruValidate Device Risk with Behavioral Analytics.",gap:"Launch material focuses on applications; login and payment coverage needs internal confirmation.",introduce:"Extend existing behavioral signals to login, payment and account changes.",competitor:"LexisNexis BehavioSec also targets scams and remote access attacks.",impact:"Medium",effort:"Medium",confidence:"High"},
+{id:"c9",name:"Customer outcome analytics",status:"Partially available",claim:"Reporting exists, but customer-facing outcome analytics tied to baseline vs enhanced scenarios is not clearly documented.",evidence:"Public materials describe fraud detection value; detailed customer outcome analytics are not publicly detailed.",gap:"Customers cannot easily measure approval, false-positive and review outcomes against baselines.",introduce:"Business intelligence module with baseline vs enhanced scenario comparison and export.",competitor:"Several vendors emphasize measurable outcomes and dashboards.",impact:"Medium",effort:"Medium",confidence:"Medium"},
+{id:"c10",name:"Consortium / identity-reputation moat",status:"Available",claim:"Cross-industry fraud consortium data and credit-bureau identity data are a genuine differentiator.",evidence:"Public materials cite large confirmed-fraud report volumes and credit-bureau identity data.",gap:"Opportunity to show the combined value more clearly against device-only vendors (our opinion).",introduce:"Position 'device reputation + identity reputation' combined decisioning explicitly.",competitor:"Pure device vendors lack cross-institutional fraud history networks.",impact:"High",effort:"Low",confidence:"Medium"},
+{id:"c11",name:"Scam-in-progress detection",status:"Proposed new",claim:"New idea: warn when a genuine customer on a genuine device may be being coached by a scammer.",evidence:"TransUnion has caller ID and device assets; no public Device Risk feature combining them was found.",gap:"Device reputation alone can pass a victim who is using their own trusted phone.",introduce:"Combine consented call, remote-access and behavior signals into a scam warning before payment.",competitor:"BehavioSec already targets social engineering, so the difference would be call intelligence.",impact:"High",effort:"High",confidence:"Low"}
+];
+const statuses=["Available","Partially available","Not publicly documented","Proposed new","Absent"];
+
+function nav(p){currentPage=p;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));$("#crumb").textContent=({summary:"Capability summary",matrix:"Availability matrix",gaps:"Gap deep dive",introduce:"What we introduce",evidence:"Evidence & confidence",plan:"Introduction plan"})[p];render()}
+$("#nav").addEventListener("click",e=>{let b=e.target.closest("button[data-page]");if(b)nav(b.dataset.page)});
+function render(){let a=$("#app");a.innerHTML=({summary:summaryPage,matrix:matrixPage,gaps:gapsPage,introduce:introducePage,evidence:evidencePage,plan:planPage})[currentPage]();wire()}
+
+function summaryPage(){
+ let counts={};statuses.forEach(s=>counts[s]=capabilities.filter(c=>c.status===s).length);
+ return pageHead("DEVICE RISK CAPABILITY REALITY LAB","What exists, what is partial, and what we propose to introduce","A leadership-facing view that separates current capability from gaps and proposed introductions, with evidence confidence and competitor context.",`<button class="btn" onclick="downloadCapabilities()">Export capability JSON</button><button class="btn primary" onclick="nav('matrix')">Open availability matrix →</button>`)+note()+
+ `<div class="grid g4" style="margin-top:16px">${kpi("Capabilities assessed",capabilities.length,"Synthetic assessment")}${kpi("Available now",counts["Available"],"Core strengths")}${kpi("Partial / undocumented",counts["Partially available"]+counts["Not publicly documented"],"Needs clarity")}${kpi("Proposed new",counts["Proposed new"],"Introduction candidates")}</div>
+ <div class="sectiontitle">Status distribution</div>
+ <div class="card"><div class="grid g4">${statuses.map(s=>`<div class="bluebox"><div class="eyebrow">${s}</div><div class="score" style="font-size:30px">${counts[s]}</div><div class="small muted">capabilities</div></div>`).join("")}</div></div>
+ <div class="sectiontitle">At a glance</div>
+ <div class="grid g3">${capabilities.map(c=>`<div class="card"><div class="between"><span class="eyebrow">${c.id.toUpperCase()}</span>${statusTag(c.status)}</div><h3 style="font-size:15px;margin:10px 0 5px">${c.name}</h3><p class="muted small" style="min-height:52px">${c.claim}</p><div class="row"><span class="tag info">Impact ${c.impact}</span><span class="tag">Effort ${c.effort}</span></div><button class="btn" style="margin-top:10px" onclick="activeCapability='${c.id}';nav('gaps')">Open gap →</button></div>`).join("")}</div>
+ <div class="sectiontitle">How to read this</div>
+ <div class="grid g2">${card("Available now",`<p class="muted">Device recognition and risk scoring, behavioral analytics and the consortium/identity moat. These are the foundation to protect and market more explicitly.</p>`)}${card("Partial or undocumented",`<p class="muted">Bot detection, device linkage, investigation tools, explainability and outcome analytics exist in some form but lack public detail. The gap is often transparency and productization, not necessarily absence.</p>`)}${card("Proposed new",`<p class="muted">Scam-in-progress detection is the new idea. Session monitoring needs internal verification.</p>`)}${card("Corrected",`<p class="muted">Behavioral analytics was marked Absent. It is already offered with NeuroID.</p>`)}</div>`}
+
+function matrixPage(){
+ return pageHead("AVAILABILITY MATRIX","Capability status vs competitor context","Filter by status and inspect each row. Status labels are illustrative public-information assessments.",`<button class="btn" onclick="downloadCapabilities()">Export JSON</button>`)+note()+
+ `<div class="row" style="margin:16px 0"><label class="small muted">Filter status</label><select id="statusFilter" class="btn"><option>All</option>${statuses.map(s=>`<option>${s}</option>`).join("")}</select><label class="small muted">Filter impact</label><select id="impactFilter" class="btn"><option>All</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+ <div class="card tablewrap"><table><thead><tr><th>Capability</th><th>Status</th><th>Impact</th><th>Effort</th><th>Confidence</th><th>Competitor context</th><th></th></tr></thead><tbody id="matrixRows">${capabilities.map(c=>`<tr class="clickable" data-status="${c.status}" data-impact="${c.impact}" onclick="activeCapability='${c.id}';nav('gaps')"><td><b>${c.name}</b></td><td>${statusTag(c.status)}</td><td>${c.impact}</td><td>${c.effort}</td><td>${c.confidence}</td><td class="muted" style="white-space:normal;max-width:340px">${c.competitor}</td><td><button class="btn">Inspect →</button></td></tr>`).join("")}</tbody></table></div>
+ <div class="sectiontitle">What the matrix is telling us</div>
+ <div class="grid g3">${card("Strengths to protect","Device recognition, behavioral analytics and the consortium/identity moat.")}${card("Transparency gaps","Public docs, pricing and explainability detail are the lowest-effort, highest-friction fixes.")}${card("Differentiation candidates","AI-agent trust, scam-in-progress detection and session risk are the strongest introduction candidates.")}</div>`}
+
+function gapsPage(){
+ let c=capabilities.find(x=>x.id===activeCapability)||capabilities[0];
+ return pageHead("GAP DEEP DIVE","Inspect one capability: claim, evidence, gap and proposed introduction")+note()+
+ `<div class="grid g3" style="margin-top:16px"><div class="card"><div class="eyebrow">SELECT CAPABILITY</div><div class="field"><select id="capSelect" onchange="activeCapability=this.value;render()">${capabilities.map(x=>`<option value="${x.id}" ${x.id===activeCapability?"selected":""}>${x.name}</option>`).join("")}</select></div><h2 style="color:var(--navy);font-size:19px;margin:8px 0">${c.name}</h2>${statusTag(c.status)}<div class="row" style="margin-top:10px"><span class="tag info">Impact ${c.impact}</span><span class="tag">Effort ${c.effort}</span><span class="tag">Confidence ${c.confidence}</span></div><div class="sectiontitle">Public claim</div><p class="muted small">${c.claim}</p></div>
+ <div class="card" style="grid-column:span 2"><h3>Gap and introduction</h3><div class="grid g2"><div class="bluebox"><div class="eyebrow">EVIDENCE</div><p class="small">${c.evidence}</p></div><div class="bluebox"><div class="eyebrow">GAP</div><p class="small">${c.gap}</p></div><div class="bluebox"><div class="eyebrow">PROPOSED INTRODUCTION</div><p class="small">${c.introduce}</p></div><div class="bluebox"><div class="eyebrow">COMPETITOR CONTEXT</div><p class="small">${c.competitor}</p></div></div><div class="notice" style="margin-top:12px">Status and evidence are illustrative public-information assessments. Validate against internal product and legal review before external use.</div></div></div>
+ <div class="sectiontitle">Why this matters for the introduction pitch</div>
+ <div class="grid g2">${card("If status is Available","Protect and market it more explicitly; the gap may be transparency rather than capability.")}${card("If status is Partial","Productize and document existing signals; the introduction may be packaging and explainability.")}${card("If status is Proposed new","Build on device identity; validate customer demand and data rights first.")}${card("If status is Absent","Decide build, partner or bundle; none is marked Absent in this version.")}</div>`}
+
+function introducePage(){
+ let news=capabilities.filter(c=>c.status==="Proposed new"||c.status==="Not publicly documented"||c.status==="Absent"||c.status==="Partially available"||c.id==="c8");
+ return pageHead("WHAT WE INTRODUCE","Nine introduction candidates","Each candidate maps to a gap, a status, a competitor context and an impact/effort view.",`<button class="btn" onclick="downloadRoadmap()">Download introduction brief</button>`)+note()+
+ `<div class="grid g3" style="margin-top:16px">${news.map(c=>`<div class="card"><div class="between"><span class="eyebrow">${c.id.toUpperCase()}</span>${statusTag(c.status)}</div><h3 style="font-size:15px;margin:10px 0 5px">${c.name}</h3><p class="small muted">${c.introduce}</p><div class="row"><span class="tag info">Impact ${c.impact}</span><span class="tag">Effort ${c.effort}</span></div><button class="btn" style="margin-top:10px" onclick="activeCapability='${c.id}';nav('gaps')">See gap →</button></div>`).join("")}</div>
+ <div class="sectiontitle">Recommended introduction sequence</div>
+ <div class="card tablewrap"><table><thead><tr><th>Wave</th><th>Introductions</th><th>Why first</th><th>Success evidence</th></tr></thead><tbody>
+ <tr><td>Wave 1 · Quick wins</td><td>Developer sandbox, explainability panel</td><td>Lower effort, less buyer friction</td><td>Sandbox use, buyer feedback</td></tr><tr><td>Wave 2 · Lead pitch</td><td>AI-agent trust layer</td><td>Competitors are moving now</td><td>Agent classification accuracy</td></tr><tr><td>Wave 3 · Extend what exists</td><td>Behavior at login and payment, visual graph, case workflow, outcome analytics, session risk</td><td>Builds on current assets</td><td>Analyst time, pilot outcomes</td></tr><tr><td>Wave 4 · Explore</td><td>Scam-in-progress detection</td><td>Needs data, consent and legal review</td><td>Scam losses stopped in pilot</td></tr></tbody></table></div>
+ <div class="notice" style="margin-top:14px">Sequence is a proposal. Validate against existing internal roadmap, customer demand, data rights and legal/privacy review.</div>`}
+
+function evidencePage(){
+ return pageHead("EVIDENCE & CONFIDENCE","How confident are we in each status label?","This page separates what is publicly documented, what is inferred, and what needs internal verification.",`<button class="btn" onclick="downloadCapabilities()">Export JSON</button>`)+note()+
+ `<div class="grid g4" style="margin-top:16px">${kpi("High confidence",capabilities.filter(c=>c.confidence==="High").length,"Publicly documented")}${kpi("Medium confidence",capabilities.filter(c=>c.confidence==="Medium").length,"Partly documented")}${kpi("Low confidence",capabilities.filter(c=>c.confidence==="Low").length,"Needs verification")}${kpi("Open questions","8","Internal review")}</div>
+ <div class="card tablewrap" style="margin-top:16px"><table><thead><tr><th>Capability</th><th>Status</th><th>Confidence</th><th>What would raise confidence</th></tr></thead><tbody>${capabilities.map(c=>`<tr><td><b>${c.name}</b></td><td>${statusTag(c.status)}</td><td>${c.confidence}</td><td class="muted" style="white-space:normal;max-width:360px">${c.confidence==="High"?"Internal product confirmation":c.confidence==="Medium"?"Public docs / sales confirmation":"Internal roadmap and architecture review"}</td></tr>`).join("")}</tbody></table></div>
+ <div class="sectiontitle">Open questions for internal review</div>
+ <div class="grid g2">${card("Product coverage","Which existing TransUnion products and services already cover each capability?")}${card("Customer demand","Which customer segments and journeys have the highest unmet need?")}${card("Data rights","What device/session signals are contractually and legally available?")}${card("Architecture","What are target latency, throughput and existing platform constraints?")}${card("Outcomes","What is the authoritative fraud-outcome source for evaluation?")}${card("Agent standards","Which agent identity/delegation standards should be supported?")}${card("Customer control","Which actions remain customer-controlled?")}${card("Fairness guardrails","What are acceptable false-positive and fairness guardrails?")}</div>`}
+
+function planPage(){
+ return pageHead("INTRODUCTION PLAN","From gap to proposed introduction","A phased proposal for introducing the new capabilities into Device Risk.",`<button class="btn" onclick="downloadRoadmap()">Download plan brief</button>`)+note()+
+ `<div class="sectiontitle">Phased plan</div>
+ <div class="card tablewrap"><table><thead><tr><th>Phase</th><th>Scope</th><th>Exit evidence</th></tr></thead><tbody>
+ <tr><td>0 · Discovery</td><td>Map current capabilities, customer pain points, data rights and baseline metrics</td><td>Validated problem statement and opportunity scorecard</td></tr>
+ <tr><td>1 · Foundation</td><td>Public developer portal, sandbox, SDK docs and transparent tiered pricing</td><td>Sandbox adoption and reduced pre-sales cycle</td></tr>
+ <tr><td>1b · Explainability & analytics</td><td>Explainability panel and customer outcome analytics</td><td>Buyer feedback and dashboard usage</td></tr>
+ <tr><td>2 · AI-agent trust</td><td>Agent detection, delegation scope, revocation</td><td>Classification accuracy</td></tr><tr><td>3 · Extend existing</td><td>Behavior at login and payment, visual graph, case workflow, session risk</td><td>Pilot outcomes</td></tr><tr><td>4 · Explore</td><td>Scam-in-progress detection</td><td>Consent review and pilot results</td></tr></tbody></table></div>
+ <div class="sectiontitle">Success metrics to define with pilot customers</div>
+ <div class="grid g3">${card("Fraud outcomes","Fraud loss per eligible transaction; confirmed fraud capture.")}${card("Customer friction","Approval/conversion; false-positive and challenge rates; step-up completion.")}${card("Operations","Manual review volume; handling time; time-to-investigation.")}${card("Platform","Device recognition coverage; event freshness; p95/p99 latency; uptime.")}${card("Developer","Customer integration time; sandbox adoption; docs satisfaction.")}${card("Governance","Analyst override rate; appeal outcomes; fairness guardrails.")}</div>
+ <div class="notice" style="margin-top:14px">Do not use synthetic demo metrics as evidence of efficacy. A real business case requires customer baselines, controlled testing and agreed metric definitions.</div>`}
+
+function downloadText(name,txt,type="text/plain"){let b=new Blob([txt],{type}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function downloadCapabilities(){downloadText("device-risk-capability-reality.json",JSON.stringify({assessment:"illustrative",synthetic:true,capabilities},null,2),"application/json")}
+function downloadRoadmap(){downloadText("device-risk-introduction-brief.md",roadmapBrief,"text/markdown")}
+const roadmapBrief=`# Device Risk introduction brief\n\nConcept based on public information, not an official TransUnion statement.\n\n`+capabilities.map(c=>`## ${c.name} (${c.status})\n${c.introduce}\n`).join("\n");
+function wire(){let sf=$("#statusFilter"),iff=$("#impactFilter");if(sf){sf.addEventListener("change",filterMatrix);iff.addEventListener("change",filterMatrix)}}
+function filterMatrix(){let s=$("#statusFilter").value,i=$("#impactFilter").value;document.querySelectorAll("#matrixRows tr").forEach(r=>{let ok=(s==="All"||r.dataset.status===s)&&(i==="All"||r.dataset.impact===i);r.style.display=ok?"":"none"})}
+render();
+</script></body></html>
